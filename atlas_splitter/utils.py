@@ -46,8 +46,22 @@ def create_id_generator(region_map: RegionMap) -> Iterator[int]:
     Return:
         iterator providing the next id.
     """
-    last = max(region_map.find("root", attr="acronym", with_descendants=True))
-    return it.count(start=last + 1)
+    # Get all existing IDs from the region map
+    existing_ids = set(region_map.get_ids())
+    generated_ids = set()
+    
+    # Create a counter starting from MIN_CUSTOM_ID
+    id_counter = it.count(MIN_CUSTOM_ID)
+    
+    for candidate_id in id_counter:
+        # Stop if we exceed the maximum allowed ID
+        if candidate_id > MAX_CUSTOM_ID:
+            break
+            
+        # Skip if this ID is already in use or already generated
+        if candidate_id not in existing_ids and candidate_id not in generated_ids:
+            generated_ids.add(candidate_id)
+            yield candidate_id
 
 
 def id_from_acronym(region_map: RegionMap, acronym: str) -> int:
