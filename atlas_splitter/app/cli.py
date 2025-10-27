@@ -34,6 +34,7 @@ class NaturalOrderGroup(click.Group):
 @click.version_option(__version__)
 def cli():
     """The CLI entry point."""
+    pass
 
 
 @cli.command()

@@ -34,7 +34,7 @@ def get_isocortex_hierarchy(allen_hierachy: HierarchyDict):
     return hierarchy
 
 
-def create_id_generator(region_map: RegionMap) -> Iterator[int]:
+def create_id_generator(region_map: RegionMap) ->Iterator[int]:
     """Create an identifiers generator.
 
     The generator produces an identifier which is different from all
@@ -46,8 +46,8 @@ def create_id_generator(region_map: RegionMap) -> Iterator[int]:
     Return:
         iterator providing the next id.
     """
-    last = max(region_map.find("root", attr="acronym", with_descendants=True))
-    return it.count(start=last + 1)
+    """TODO: Implement this function"""
+    pass
 
 
 def id_from_acronym(region_map: RegionMap, acronym: str) -> int:
