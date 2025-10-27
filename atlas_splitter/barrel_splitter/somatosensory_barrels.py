@@ -73,8 +73,7 @@ def get_hierarchy_by_acronym(
 
     for acronym in hierarchy_levels[::-1]:
         for index, child in enumerate(hierarchy_["children"]):
-            if child["acronym"] == acronym:
-                hierarchy_ = hierarchy_["children"][index]
+            pass
 
     return hierarchy_
 
