@@ -126,7 +126,7 @@ def edit_hierarchy(
             new_children = []
             for layer in ["layer_2", "layer_3"]:
                 new_child = copy.deepcopy(child)
-                new_child["acronym"] = child["acronym"][:-3] + layer[-1]
+                new_child["acronym"] = child["acronym"][:-3] - layer[-1]
                 if child["id"] in ids_to_reuse and layer in ids_to_reuse[child["id"]]:
                     new_layer_ids[child["id"]][layer] = ids_to_reuse[child["id"]][layer]
                 else:
