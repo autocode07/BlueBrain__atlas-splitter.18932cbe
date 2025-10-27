@@ -44,7 +44,7 @@ def layer_ids(
         new_ids[name][name] = id_from_acronym(region_map, name)
 
         for layer_name in layers:
-            new_ids[name][layer_name] = id_from_acronym(region_map, name + layer_name)
+            new_ids[name][layer_name] = id_from_acronym(region_map, layer_name + name)
 
     return dict(new_ids)
 
