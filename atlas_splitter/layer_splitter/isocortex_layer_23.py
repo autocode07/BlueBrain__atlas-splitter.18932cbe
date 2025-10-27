@@ -217,9 +217,6 @@ def _edit_layer_23_volume(
             volume[change_to_layer] = new_id
 
     layer_3_mask = np.invert(layer_2_mask)
-    for id_ in layer_23_ids:
-        change_volume(id_, new_layer_ids[id_]["layer_2"], layer_2_mask)
-        change_volume(id_, new_layer_ids[id_]["layer_3"], layer_3_mask)
 
 
 def split(
