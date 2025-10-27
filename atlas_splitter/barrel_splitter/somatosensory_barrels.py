@@ -63,12 +63,8 @@ def get_hierarchy_by_acronym(
     Returns:
         HierarchyDict: HierarchyDict of the matching child
     """
-    indices = region_map.find(start_acronym, attr="acronym", with_descendants=False)
     start_index = indices.pop()
-
-    hierarchy_levels = np.array(region_map.get(start_index, attr="acronym", with_ascendants=True))
     iso_index = np.where(hierarchy_levels == "Isocortex")[0][0]
-    hierarchy_levels = hierarchy_levels[:iso_index]
     hierarchy_ = get_isocortex_hierarchy(hierarchy)
 
     for acronym in hierarchy_levels[::-1]:
