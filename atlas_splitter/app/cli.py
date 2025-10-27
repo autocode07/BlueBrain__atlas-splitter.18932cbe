@@ -48,14 +48,8 @@ def cli():
 @click.option("--output-hierarchy-path", required=True, help="Path of the json file to write")
 @click.option("--output-annotation-path", required=True, help="Path of the nrrd file to write")
 @log_args(L)
-def split_barrel_columns(  # pylint: disable=too-many-arguments
-    verbose,
-    annotation_path,
-    hierarchy_path,
-    barrels_path,
-    output_hierarchy_path,
-    output_annotation_path,
-):
+def split_barrel_columns(verbose, annotation_path, hierarchy_path,
+    barrels_path, output_hierarchy_path, output_annotation_path):
     """Introduce the barrel columns to SSp-bfd (primary somatosensory barrel cortex)
     in the mouse annotations in place. Positions of the voxels need to be specified by a DataFrame.
 
@@ -69,14 +63,14 @@ def split_barrel_columns(  # pylint: disable=too-many-arguments
     set_verbose(L, verbose)
 
     L.info("Loading files ...")
-    barrel_positions = pd.read_feather(barrels_path)
     annotation = VoxelData.load_nrrd(annotation_path)
-
     with open(hierarchy_path, "r", encoding="utf-8") as h_file:
         hierarchy = json.load(h_file)
+    barrels_df = pd.read_csv(barrels_path)
 
-    L.info("Introduce the barrel columns to SSp-bfd...")
-    somatosensory_barrels.split_barrels(hierarchy, annotation, barrel_positions)
+    # Splits and updates in place hierarchy and annotations
+    L.info("Splitting barrel columns ...")
+    somatosensory_barrels.split(hierarchy, annotation, barrels_df)
 
     L.info("Saving modified hierarchy and annotation files ...")
     with open(output_hierarchy_path, "w", encoding="utf-8") as out:
