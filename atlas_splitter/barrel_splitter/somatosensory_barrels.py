@@ -201,6 +201,8 @@ def edit_hierarchy(  # pylint: disable=too-many-arguments
 
             new_barrel_layer["children"] = []
             if layer == "2/3":
+                _assert_is_leaf_node(new_barrel_layer)
+            else:
                 children23 = []
                 for sublayer in ["2", "3"]:
                     layer23_child = add_hierarchy_child(
@@ -215,8 +217,6 @@ def edit_hierarchy(  # pylint: disable=too-many-arguments
                     children23.append(layer23_child)
 
                 new_barrel_layer["children"] = children23
-            else:
-                _assert_is_leaf_node(new_barrel_layer)
 
             new_barrelchildren.append(new_barrel_layer)
 
