@@ -184,6 +184,26 @@ def _edit_layer_23_volume(
     layer_23_ids: Set[int],
     new_layer_ids: Dict[int, Dict[str, int]],
 ) -> None:
+
+    def change_volume(id_: int, new_id: int, layer_mask: BoolArray) -> None:
+        change_to_layer = np.logical_and(volume == id_, layer_mask)
+        if np.any(change_to_layer):
+            volume[change_to_layer] = new_id
+        """
+        Modify `volume` by a assigining a new identifier to the voxels defined by `layer_mask`.
+
+        The modification is done in place.
+
+        Args:
+            id_: the original identifier to be changed.
+            new_id: the new identifier to be assigned.
+            layer_mask: binary mask of the voxels of the layer where the change is requested.
+        """
+    for id_ in layer_23_ids:
+        change_volume(id_, new_layer_ids[id_]["layer_2"], layer_2_mask)
+        change_volume(id_, new_layer_ids[id_]["layer_3"], layer_3_mask)
+
+    layer_3_mask = np.invert(layer_2_mask)
     """
     Edit layer 2/3 into 2 and 3.
 
@@ -200,26 +220,6 @@ def _edit_layer_23_volume(
             dict of the same form as the argument `new_layer_ids` of
             :fun:`atlas_splitter.layer_splitter.isocortex_layer_23,py.edit_hierarchy`
     """
-
-    def change_volume(id_: int, new_id: int, layer_mask: BoolArray) -> None:
-        """
-        Modify `volume` by a assigining a new identifier to the voxels defined by `layer_mask`.
-
-        The modification is done in place.
-
-        Args:
-            id_: the original identifier to be changed.
-            new_id: the new identifier to be assigned.
-            layer_mask: binary mask of the voxels of the layer where the change is requested.
-        """
-        change_to_layer = np.logical_and(volume == id_, layer_mask)
-        if np.any(change_to_layer):
-            volume[change_to_layer] = new_id
-
-    layer_3_mask = np.invert(layer_2_mask)
-    for id_ in layer_23_ids:
-        change_volume(id_, new_layer_ids[id_]["layer_2"], layer_2_mask)
-        change_volume(id_, new_layer_ids[id_]["layer_3"], layer_3_mask)
 
 
 def split(
