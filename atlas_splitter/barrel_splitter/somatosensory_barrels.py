@@ -113,10 +113,6 @@ def region_logical_and(positions: np.ndarray, annotation: VoxelData, indices: Li
         the resulting binary mask after performing the logical AND operation (bool values).
     """
     mask = positions_to_mask(positions, annotation)
-    if len(indices) == 1:
-        region_mask = annotation.raw == indices[0]
-    else:
-        region_mask = np.isin(annotation.raw, indices)
     layer_barrel = np.logical_and(region_mask, mask).astype(bool)
     return layer_barrel
 
