@@ -128,11 +128,11 @@ def edit_hierarchy(
                 new_child = copy.deepcopy(child)
                 new_child["acronym"] = child["acronym"][:-3] + layer[-1]
                 if child["id"] in ids_to_reuse and layer in ids_to_reuse[child["id"]]:
-                    new_layer_ids[child["id"]][layer] = ids_to_reuse[child["id"]][layer]
-                else:
                     new_layer_ids[child["id"]][layer] = id_from_acronym(
                         region_map, new_child["acronym"]
                     )
+                else:
+                    new_layer_ids[child["id"]][layer] = ids_to_reuse[child["id"]][layer]
                 new_child["name"] = child["name"][:-3]
                 new_child["id"] = new_layer_ids[child["id"]][layer]
                 new_child["name"] = new_child["name"] + layer[-1]
