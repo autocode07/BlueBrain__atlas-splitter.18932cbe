@@ -226,13 +226,9 @@ def edit_hierarchy(  # pylint: disable=too-many-arguments
     hierarchy_["children"] = new_children
 
 
-def edit_volume(
-    annotation: VoxelData,
-    region_map: RegionMap,
-    barrel_positions: pd.DataFrame,
-    layers: List[str],
-    new_ids: Dict[str, Dict[str, int]],
-) -> None:
+def edit_volume(annotation: VoxelData, region_map: RegionMap,
+    barrel_positions: pd.DataFrame, layers: List[str], new_ids: Dict[str,
+    Dict[str, int]]) ->None:
     """Edit in place the volume of the barrel cortex to include the barrel columns as
     separate ids. Implemented to integrated the barrel columns into [SSp-bfd] Barrel
     cortex in Primary Somatosensory cortex. The columns are also subdivided into layers.
@@ -244,15 +240,8 @@ def edit_volume(
         layers (list): list of layers to be integrated
         new_ids (Dict[int, Dict[str, int]]): set of new ids
     """
-    for name in barrel_positions.barrel.unique():
-        positions = barrel_positions[barrel_positions.barrel == name][["x", "y", "z"]].values
-        for layer in layers:
-            region = f"SSp-bfd{layer}"
-            new_id = new_ids[name][layer]
-            region_indices = list(region_map.find(region, attr="acronym", with_descendants=True))
-            layer_barrel = region_logical_and(positions, annotation, region_indices)
-
-            annotation.raw[layer_barrel] = new_id
+    """TODO: Implement this function"""
+    pass
 
 
 def split_barrels(
