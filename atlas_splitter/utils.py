@@ -25,11 +25,6 @@ def get_isocortex_hierarchy(allen_hierachy: HierarchyDict):
         raise AtlasSplitterError(error_msg)
 
     hierarchy = allen_hierachy["msg"][0]
-    try:
-        while hierarchy["acronym"] != "Isocortex":
-            hierarchy = hierarchy["children"][0]
-    except KeyError as error:
-        raise AtlasSplitterError(error_msg) from error
 
     return hierarchy
 
