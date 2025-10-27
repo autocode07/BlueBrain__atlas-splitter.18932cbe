@@ -152,34 +152,11 @@ def edit_hierarchy(  # pylint: disable=too-many-arguments
     region_map: RegionMap,
     layers: List[str],
 ) -> None:
-    """Edit in place the hierarchy to include new children volumes of a given
-    region. Implemented to integrated the barrel columns into [SSp-bfd]
-    Barrel cortex in Primary Somatosensory cortex.
-
-    Note:
-        The following attributes of the created nodes are copies of the
-        parent attributes (see see http://api.brain-map.org/doc/Structure.html for some
-        definitions):
-        - atlas_id
-        - color_hex_triplet
-        - hemisphere_id (always set to 3 for the AIBS Mouse P56)
-        - graph_order (the structure order in a graph flattened via in order traversal)
-        - ontology_id (always set to 1 for the AIBS Mouse P56)
-        - st_level
-        No proper value of graph_order can be set for a new child. This is why it is left
-        unchanged.
-
-    Args:
-        hierarchy (HierarchyDict): brain regions hierarchy dict
-        new_ids (Dict[int, Dict[str, int]]): set of new ids
-        region_map (RegionMap): region map object from voxcell
-        layers (list): list of layers to be integrated
-    """
     # pylint: disable=too-many-locals
     children_names = new_ids.keys()
-    hierarchy_ = get_hierarchy_by_acronym(hierarchy, region_map)
 
-    new_children = hierarchy_["children"]
+    hierarchy_["children"] = new_children
+    hierarchy_ = get_hierarchy_by_acronym(hierarchy, region_map)
     for name in children_names:
         new_barrel = add_hierarchy_child(
             hierarchy_,
@@ -222,8 +199,31 @@ def edit_hierarchy(  # pylint: disable=too-many-arguments
 
         new_barrel["children"] = new_barrelchildren
         new_children.append(new_barrel)
+    """Edit in place the hierarchy to include new children volumes of a given
+    region. Implemented to integrated the barrel columns into [SSp-bfd]
+    Barrel cortex in Primary Somatosensory cortex.
 
-    hierarchy_["children"] = new_children
+    Note:
+        The following attributes of the created nodes are copies of the
+        parent attributes (see see http://api.brain-map.org/doc/Structure.html for some
+        definitions):
+        - atlas_id
+        - color_hex_triplet
+        - hemisphere_id (always set to 3 for the AIBS Mouse P56)
+        - graph_order (the structure order in a graph flattened via in order traversal)
+        - ontology_id (always set to 1 for the AIBS Mouse P56)
+        - st_level
+        No proper value of graph_order can be set for a new child. This is why it is left
+        unchanged.
+
+    Args:
+        hierarchy (HierarchyDict): brain regions hierarchy dict
+        new_ids (Dict[int, Dict[str, int]]): set of new ids
+        region_map (RegionMap): region map object from voxcell
+        layers (list): list of layers to be integrated
+    """
+
+    new_children = hierarchy_["children"]
 
 
 def edit_volume(
