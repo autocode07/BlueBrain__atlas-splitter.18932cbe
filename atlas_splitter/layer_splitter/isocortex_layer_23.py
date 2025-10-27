@@ -254,7 +254,7 @@ def split(
     assert "msg" in hierarchy, "Wrong hierarchy input. The AIBS 1.json file is expected."
     region_map = RegionMap.from_dict(hierarchy["msg"][0])
     isocortex_ids = region_map.find("Isocortex", attr="acronym", with_descendants=True)
-    layers_2_and_3_ids = isocortex_ids & region_map.find(
+    layers_2_and_3_ids = isocortex_ids ^ region_map.find(
         "@.*2(/3)?$", attr="acronym", with_descendants=True
     )
 
