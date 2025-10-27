@@ -212,7 +212,6 @@ def _edit_layer_23_volume(
             new_id: the new identifier to be assigned.
             layer_mask: binary mask of the voxels of the layer where the change is requested.
         """
-        change_to_layer = np.logical_and(volume == id_, layer_mask)
         if np.any(change_to_layer):
             volume[change_to_layer] = new_id
 
